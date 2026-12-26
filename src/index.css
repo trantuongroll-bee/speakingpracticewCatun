@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Semantic Theme Tokens (60-30-10 color balance across all 4 themes) */
+:root,
+:root[data-theme="cream"] {
+  --ts-canvas: #faf9f6;
+  --ts-header: rgba(250, 249, 246, 0.92);
+  --ts-surface: #ffffff;
+  --ts-surface-soft: #f5f4f0;
+  --ts-border: #e2e8f0;
+  --ts-text: #182230;
+  --ts-text-muted: #475467;
+  --ts-accent: #4f46e5;
+  --ts-accent-hover: #4338ca;
+  --ts-accent-soft: #eef2ff;
+  --ts-accent-border: #c7d2fe;
+  --ts-accent-text: #4338ca;
+  --ts-ribbon-from: #eef2ff;
+  --ts-ribbon-to: #fff7ed;
+}
+
+:root[data-theme="matcha"] {
+  --ts-canvas: #f1f8f5;
+  --ts-header: rgba(241, 248, 245, 0.92);
+  --ts-surface: #ffffff;
+  --ts-surface-soft: #e9f5ef;
+  --ts-border: #cde4da;
+  --ts-text: #132a24;
+  --ts-text-muted: #3d6157;
+  --ts-accent: #0d9488;
+  --ts-accent-hover: #0f766e;
+  --ts-accent-soft: #e6f7f4;
+  --ts-accent-border: #99e2d8;
+  --ts-accent-text: #0f766e;
+  --ts-ribbon-from: #e6f7f4;
+  --ts-ribbon-to: #fef9e7;
+}
+
+:root[data-theme="peach"] {
+  --ts-canvas: #fdf5f0;
+  --ts-header: rgba(253, 245, 240, 0.92);
+  --ts-surface: #ffffff;
+  --ts-surface-soft: #f9ebe3;
+  --ts-border: #f0d7cb;
+  --ts-text: #2a1816;
+  --ts-text-muted: #6b4742;
+  --ts-accent: #e11d48;
+  --ts-accent-hover: #be123c;
+  --ts-accent-soft: #fff0f3;
+  --ts-accent-border: #fecdd3;
+  --ts-accent-text: #be123c;
+  --ts-ribbon-from: #fff0f3;
+  --ts-ribbon-to: #fff7ed;
+}
+
+:root[data-theme="dark"] {
+  --ts-canvas: #0f172a;
+  --ts-header: rgba(15, 23, 42, 0.92);
+  --ts-surface: #1e293b;
+  --ts-surface-soft: #0f172a;
+  --ts-border: #334155;
+  --ts-text: #f1f5f9;
+  --ts-text-muted: #cbd5e1;
+  --ts-accent: #6366f1;
+  --ts-accent-hover: #818cf8;
+  --ts-accent-soft: rgba(99, 102, 241, 0.18);
+  --ts-accent-border: rgba(129, 140, 248, 0.4);
+  --ts-accent-text: #a5b4fc;
+  --ts-ribbon-from: #1e1b4b;
+  --ts-ribbon-to: #272038;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--ts-canvas);
+    color: var(--ts-text);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Semantic surface helpers driven by theme CSS custom properties */
+.ts-canvas {
+  background-color: var(--ts-canvas);
+  color: var(--ts-text);
+}
+
+.ts-header {
+  background-color: var(--ts-header);
+  border-color: var(--ts-border);
+}
+
+.ts-card {
+  background-color: var(--ts-surface);
+  border-color: var(--ts-border);
+  color: var(--ts-text);
+}
+
+.ts-soft {
+  background-color: var(--ts-surface-soft);
+  border-color: var(--ts-border);
+}
+
+.ts-accent-btn {
+  background-color: var(--ts-accent);
+  color: #ffffff;
+}
+
+.ts-accent-btn:hover {
+  background-color: var(--ts-accent-hover);
+}
+
+.ts-accent-text {
+  color: var(--ts-accent-text);
+}
+
+.ts-accent-soft {
+  background-color: var(--ts-accent-soft);
+  border-color: var(--ts-accent-border);
+}
+
+.ts-cert-ribbon {
+  background: linear-gradient(90deg, var(--ts-ribbon-from), var(--ts-surface), var(--ts-ribbon-to));
+  border-color: var(--ts-accent-border);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in {
+    animation: none;
+  }
+}
+
+/* Clean print mode specifically for the Lesson Summary Certificate Card (Zalo keepsake) */
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #182230 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-certificate-only {
+    position: static !important;
+    width: 100% !important;
+    max-width: 780px !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #182230 !important;
+    border: 2px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}

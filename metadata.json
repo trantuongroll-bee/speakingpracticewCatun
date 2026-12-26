@@ -1,0 +1,6 @@
+{
+  "name": "TeenSpeak 1-on-1",
+  "description": "Interactive 45-minute English speaking lesson platform for 1-on-1 online tutoring with A1–A2- Vietnamese teenagers.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
